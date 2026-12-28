@@ -508,7 +508,7 @@ function Contact() {
     });
     setBusy(false);
     if (err) {
-      const subject = encodeURIComponent("Richiesta preventivo da " + form.name); const body = encodeURIComponent("Nome: " + form.name + "\nEmail: " + form.email + "\nPiano: " + (form.plan || "-") + "\n\n" + form.message); window.location.href = "mailto:walterzannoni88@gmail.com?subject=" + subject + "&body=" + body; setError("Il salvataggio online non è riuscito: ho aperto la tua email già compilata verso Walter. Premi Invia nel tuo client per completare la richiesta.");
+      const subject = encodeURIComponent("Richiesta preventivo da " + form.name); const body = encodeURIComponent("Nome: " + form.name + "\nEmail: " + form.email + "\nPiano: " + (form.plan || "-") + "\n\n" + form.message); window.location.href = "mailto:walterzannoni90@outlook.it?subject=" + subject + "&body=" + body; setError("Il salvataggio online non è riuscito: ho aperto la tua email già compilata verso Walter. Premi Invia nel tuo client per completare la richiesta.");
     } else {
       setSent(true);
     }
