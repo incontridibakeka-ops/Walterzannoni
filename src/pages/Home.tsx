@@ -105,7 +105,7 @@ function Navbar() {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden" aria-hidden="true">
           {isAuthenticated ? (
             <>
               <Link to="/area-riservata">
@@ -130,7 +130,7 @@ function Navbar() {
               </Button>
             </>
           ) : (
-            <Link to="/login">
+            <Link to="/login" className="hidden" aria-hidden="true" tabIndex={-1}>
               <Button
                 size="sm"
                 className="bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white border-0 btn-shine"
@@ -176,7 +176,7 @@ function Navbar() {
               </Button>
             </>
           ) : (
-            <Link to="/login">
+            <Link to="/login" className="hidden" aria-hidden="true" tabIndex={-1}>
               <Button size="sm" className="bg-gradient-to-r from-violet-600 to-cyan-500 text-white border-0 w-fit">
                 Accedi / Registrati
               </Button>
