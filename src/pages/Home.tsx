@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/lib/supabase";
 import { SEO } from "@/components/SEO";
-import { ProjectsList } from "@/components/ProjectsList";
+import { ProjectsList } from "@/components/ProjectsList";import { AiToday } from "@/components/AiToday";
 import { ParticleCanvas, CursorGlow, ScrambleText, Magnetic } from "@/components/effects";
 import {
   Database,
@@ -72,7 +72,7 @@ function Navbar() {
 
   const links = [
     { href: "#home", label: "Home" },
-    { href: "#servizi", label: "Servizi" },
+    { href: "#ai-di-oggi", label: "AI di oggi" }, { href: "#servizi", label: "Servizi" },
     { href: "#chi-sono", label: "Chi sono" },
     { href: "#progetti", label: "Progetti" },
     { href: "#prezzi", label: "Prezzi" },
@@ -508,7 +508,7 @@ function Contact() {
     });
     setBusy(false);
     if (err) {
-      setError("Qualcosa è andato storto. Riprova o scrivimi direttamente via email.");
+      const subject = encodeURIComponent("Richiesta preventivo da " + form.name); const body = encodeURIComponent("Nome: " + form.name + "\nEmail: " + form.email + "\nPiano: " + (form.plan || "-") + "\n\n" + form.message); window.location.href = "mailto:walterzannoni88@gmail.com?subject=" + subject + "&body=" + body; setError("Il salvataggio online non è riuscito: ho aperto la tua email già compilata verso Walter. Premi Invia nel tuo client per completare la richiesta.");
     } else {
       setSent(true);
     }
@@ -665,7 +665,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Marquee />
-      <Services />
+      <AiToday /><Services />
       <About />
       <ProjectsList />
       <Process />
